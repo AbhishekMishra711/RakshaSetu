@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RakshaSetu Tourist Safety Terminal</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/css/tactical.css" />
+  <!-- Leaflet GIS Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    /* Fullscreen Phone Feel */
+    @media (max-width: 768px) {
+      body {
+        background-color: #FFFFFF;
+      }
+      .phone-viewport-wrapper {
+        padding: 0;
+        min-height: 100vh;
+      }
+      .mobile-phone-frame {
+        max-width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+      }
+      .phone-status-notch {
+        display: none; /* Let real phone status bar handle it */
+      }
+    }
+    #touristMapContainer {
+      width: 100%;
+      height: 400px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-card);
+      margin-bottom: 12px;
+    }
+    .map-toggle-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .map-toggle-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-card);
+      background-color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--color-primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .map-toggle-btn.active {
+      background-color: var(--color-primary-dark);
+      color: #FFFFFF;
+      border-color: var(--color-primary-dark);
+    }
+    /* Minimalist SVG Icon Styling */
+    .icon-svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .nav-icon-glyph .icon-svg {
+      width: 20px;
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-viewport-wrapper">
+    <div class="mobile-phone-frame">
+      
+      <!-- Phone Top Notch (Hidden on real phones, shown on desktop view) -->
+      <div class="phone-status-notch">
+        <span id="notchTime">12:00 PM</span>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span id="gpsLockIndicator" style="color: #69F0AE;">[GPS ACTIVE]</span>
+          <span id="notchBattery">88%</span>
+        </div>
+      </div>
+
+      <!-- App Header Bar -->
+      <header class="app-header-bar">
+        <div>
+          <div class="app-brand-title">RAKSHASETU</div>
+          <div class="app-brand-sub" id="headerSubtitle">Smart Personal Safety Ecosystem</div>
+        </div>
+        <div class="pill-badge nominal" id="topStatusPill">
+          <span>●</span>
+          <span id="topStatusText">PROTECTED</span>
+        </div>
+      </header>
+
+      <!-- Scrollable Screen Body -->
+      <main class="mobile-screen-body">
+        
+        <!-- ================================================================
+             SCREEN 1: HOME & SOS (Clean, Functional, No Emojis)
+             ================================================================ -->
+        <div id="screen-home" class="screen-view" style="display: block;">
+          
+          <!-- Insecure Origin Warning Banner (Auto-shown only on HTTP mobile) -->
+          <div id="securityHttpNotice" style="display: none; background-color: #0D47A1; border: 1px solid #64B5F6; color: #FFFFFF; padding: 10px 14px; border-radius: 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.4;"></div>
+
+          <!-- Traveler Profile Card -->
+          <div class="clean-card warm">
+            <div class="card-title-row">
+              <div>
+                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Active Traveler</div>
+                <div style="font-size: 16px; font-weight: 800; color: var(--color-primary-dark);" id="homeTouristName">
+                  Abhishek Mishra
+                </div>
+              </div>
+              <span class="pill-badge primary" id="homeBloodGroup">O+ POZ</span>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; border-top: 1px solid var(--border-card); padding-top: 8px; margin-top: 4px;">
+              <span>Trail Status: <strong style="color: var(--status-success);">Nominal</strong></span>
+              <span>Guide: <strong id="homeGuideSummary">Suresh Sharma</strong></span>
+            </div>
+          </div>
+
+          <!-- Live GPS Coordinate Telemetry Box -->
+          <div class="clean-card" style="padding: 10px 14px; margin-bottom: 12px; border-left: 4px solid var(--color-primary);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Live Sensor Coordinates</div>
+                <div style="font-size: 12px; font-family: var(--font-mono); font-weight: 700; color: var(--color-primary-dark);" id="liveCoordinatesText">
+                  Acquiring Satellite Fix...
+                </div>
+              </div>
+              <button id="btnRefreshGps" class="btn-modern btn-modern-secondary" type="button" style="padding: 4px 10px; font-size: 11px;">
+                RE-SYNC GPS
+              </button>
+            </div>
+          </div>
+
+          <!-- The Big Modern One-Touch SOS Pulse Button -->
+          <div class="sos-button-container">
+            <button id="mainSosTriggerBtn" class="main-sos-btn" type="button">
+              <div class="sos-label-text">SOS</div>
+              <div class="sos-sub-instruction">TAP FOR EMERGENCY</div>
+            </button>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px; text-align: center;">
+              Multi-Network Failover: Internet &rarr; Compact SMS &rarr; Bluetooth Relay
+            </div>
+          </div>
+
+          <!-- Direct Emergency Dialing Card -->
+          <div class="clean-card">
+            <div class="card-heading" style="margin-bottom: 10px;">Immediate Assistance Contacts</div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <a href="tel:112" class="btn-modern btn-modern-secondary btn-modern-full" style="justify-content: flex-start;">
+                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--status-danger); margin-right: 8px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                <span style="flex: 1; text-align: left; font-weight: 700;">Call Police Emergency (112)</span>
+              </a>
+              <a href="tel:+919822001122" class="btn-modern btn-modern-secondary btn-modern-full" style="justify-content: flex-start;" id="callGuideBtn">
+                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--color-primary); margin-right: 8px;"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <span style="flex: 1; text-align: left; font-weight: 700;" id="callGuideLabel">Call Trek Guide (Suresh)</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Real-Time Background Sensor Status -->
+          <div class="clean-card">
+            <div class="card-heading" style="margin-bottom: 8px;">Automated Safety Monitor</div>
+            <div style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">
+              &bull; Fall Sensor: <strong style="color: var(--status-success);">Active (Monitoring SVM &gt; 2.5g)</strong><br />
+              &bull; Ray-Casting Geofence: <strong style="color: var(--status-success);">Offline In-Memory Engine Running</strong><br />
+              &bull; Kinematic GPS Sampling: <strong style="color: var(--color-primary-dark);">Battery-Optimized Interval</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             SCREEN 2: RADAR & LIVE SATELLITE MAP
+             ================================================================ -->
+        <div id="screen-map" class="screen-view" style="display: none;">
+          <div class="map-toggle-bar">
+            <button class="map-toggle-btn active" id="btnMapSatellite" type="button">Satellite Layer</button>
+            <button class="map-toggle-btn" id="btnMapStreets" type="button">Navigation Streets</button>
+            <button class="map-toggle-btn" id="btnCenterMe" type="button">Center on Me</button>
+          </div>
+
+          <!-- Interactive Leaflet Map -->
+          <div id="touristMapContainer"></div>
+
+          <!-- Geofence Radar Status -->
+          <div class="clean-card" id="radarStatusCard">
+            <div class="card-title-row">
+              <div class="card-heading" id="radarStatusHeading">Hazard Perimeter Check</div>
+              <span class="pill-badge nominal" id="radarStatusPill">SAFE ZONE</span>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;" id="radarStatusDetail">
+              Evaluating current coordinates against high-risk polygons in local storage.
+            </p>
+            <div style="font-size: 11px; font-family: var(--font-mono); color: var(--color-primary-dark);" id="radarCoordinatesDisplay">
+              LAT: -- | LON: -- | ACCURACY: --
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             SCREEN 3: VERIFIABLE DIGITAL PASS (QR Code)
+             ================================================================ -->
+        <div id="screen-pass" class="screen-view" style="display: none;">
+          <div class="clean-card" style="border: 2px solid var(--color-primary); padding: 0; overflow: hidden;">
+            <!-- Header Strip -->
+            <div style="background-color: var(--color-primary-dark); color: #FFFFFF; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 11px; color: var(--color-primary-light); font-weight: 700;">TOURISM & FOREST ADMINISTRATION</div>
+                <div style="font-size: 15px; font-weight: 800;">VERIFIABLE DIGITAL PASS</div>
+              </div>
+              <span class="pill-badge nominal" style="background: #FFFFFF; color: var(--status-success);">CRYPTOGRAPHIC VALID</span>
+            </div>
+
+            <!-- QR Code Section -->
+            <div style="padding: 20px; text-align: center; background-color: #FFFFFF;">
+              <div id="touristQrCodeHolder" style="display: inline-block;">
+                <!-- QR Code dynamically injected -->
+              </div>
+              <div style="font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 8px;" id="passDidDisplay">
+                DID: 8f9b2c1a4e6d3a8b...
+              </div>
+            </div>
+
+            <!-- Pass Particulars -->
+            <div style="padding: 16px; background-color: var(--color-ice-blue); border-top: 1px dashed var(--border-card);">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px;">
+                <div>
+                  <div style="color: var(--text-muted); font-size: 10px; font-weight: 700;">PASS HOLDER</div>
+                  <strong style="color: var(--color-primary-dark);" id="passHolderName">Abhishek Mishra</strong>
+                </div>
+                <div>
+                  <div style="color: var(--text-muted); font-size: 10px; font-weight: 700;">BLOOD GROUP</div>
+                  <strong style="color: var(--color-primary-dark);" id="passBloodGroup">O+ Positive</strong>
+                </div>
+                <div>
+                  <div style="color: var(--text-muted); font-size: 10px; font-weight: 700;">MEDICAL CLEARANCE</div>
+                  <strong style="color: var(--status-success);" id="passMedicalStatus">Verified Fit (Asthma Flagged)</strong>
+                </div>
+                <div>
+                  <div style="color: var(--text-muted); font-size: 10px; font-weight: 700;">ASSIGNED GUIDE</div>
+                  <strong style="color: var(--color-primary-dark);" id="passGuideName">Suresh Sharma</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 8px;">
+            Guards at trailhead checkpoints scan this cryptographic QR code to authenticate credentials without internet access.
+          </p>
+        </div>
+
+        <!-- ================================================================
+             SCREEN 4: SETTINGS & NESTED HIERARCHY
+             ================================================================ -->
+        <div id="screen-settings" class="screen-view" style="display: none;">
+          
+          <!-- LEVEL 0: MAIN SETTINGS MENU -->
+          <div id="settings-menu-main">
+            <div class="card-heading" style="margin-bottom: 12px; font-size: 16px;">App Settings & Identity</div>
+            
+            <div class="settings-menu-list">
+              <!-- Item 1: Personal Profile & KYC -->
+              <div class="settings-menu-item" onclick="window.touristUI.openSettingsSubpage('sub-profile')">
+                <div class="settings-item-left">
+                  <div class="settings-icon-badge">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                  </div>
+                  <div>
+                    <div class="settings-item-title">Personal Profile & KYC</div>
+                    <div class="settings-item-sub">Name, Age, Blood Group, Document Hash</div>
+                  </div>
+                </div>
+                <div class="settings-arrow">&rsaquo;</div>
+              </div>
+
+              <!-- Item 2: Guide & Agency -->
+              <div class="settings-menu-item" onclick="window.touristUI.openSettingsSubpage('sub-guide')">
+                <div class="settings-item-left">
+                  <div class="settings-icon-badge">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                  </div>
+                  <div>
+                    <div class="settings-item-title">Tourist Guide & Agency</div>
+                    <div class="settings-item-sub">Assigned Guide contact and verification</div>
+                  </div>
+                </div>
+                <div class="settings-arrow">&rsaquo;</div>
+              </div>
+
+              <!-- Item 3: Medical Fitness -->
+              <div class="settings-menu-item" onclick="window.touristUI.openSettingsSubpage('sub-medical')">
+                <div class="settings-item-left">
+                  <div class="settings-icon-badge">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>
+                  </div>
+                  <div>
+                    <div class="settings-item-title">Medical Fitness Dossier</div>
+                    <div class="settings-item-sub">Pre-existing conditions & certifications</div>
+                  </div>
+                </div>
+                <div class="settings-arrow">&rsaquo;</div>
+              </div>
+
+              <!-- Item 4: Battery & Sensor Settings -->
+              <div class="settings-menu-item" onclick="window.touristUI.openSettingsSubpage('sub-battery')">
+                <div class="settings-item-left">
+                  <div class="settings-icon-badge">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                  </div>
+                  <div>
+                    <div class="settings-item-title">Adaptive Battery & GPS</div>
+                    <div class="settings-item-sub">Motion-gated sampling intervals</div>
+                  </div>
+                </div>
+                <div class="settings-arrow">&rsaquo;</div>
+              </div>
+
+              <!-- Item 5: Demo Simulation Toolkit -->
+              <div class="settings-menu-item" onclick="window.touristUI.openSettingsSubpage('sub-devtools')">
+                <div class="settings-item-left">
+                  <div class="settings-icon-badge" style="background-color: #FFEBEE; color: var(--status-danger);">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                  </div>
+                  <div>
+                    <div class="settings-item-title" style="color: var(--status-danger);">Evaluator Demo Tools</div>
+                    <div class="settings-item-sub">Simulate Falls, Network Failover & Danger Breaches</div>
+                  </div>
+                </div>
+                <div class="settings-arrow">&rsaquo;</div>
+              </div>
+            </div>
+
+            <!-- App info footer -->
+            <div style="font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 20px;">
+              RakshaSetu Field Terminal v1.3.0<br />
+              Connected to Local / Cloud Gateway
+            </div>
+          </div>
+
+          <!-- LEVEL 1 SUB-PAGE: Personal Profile -->
+          <div id="subpage-sub-profile" class="settings-subpage" style="display: none;">
+            <div class="subpage-nav-bar">
+              <button class="back-btn-pill" onclick="window.touristUI.closeSettingsSubpage()">
+                <span>&larr;</span> Back
+              </button>
+              <strong style="font-size: 15px; color: var(--color-primary-dark);">Personal Profile</strong>
+            </div>
+            <div class="clean-card">
+              <form id="editProfileForm">
+                <div class="input-field-group">
+                  <label class="input-label">Full Name</label>
+                  <input type="text" id="inputFullName" class="input-box" value="Abhishek Mishra" required />
+                </div>
+                <div class="input-field-group">
+                  <label class="input-label">Age & Blood Group</label>
+                  <div style="display: flex; gap: 10px;">
+                    <input type="number" id="inputAge" class="input-box" value="22" style="flex: 1;" />
+                    <select id="inputBloodGroup" class="input-box" style="flex: 1;">
+                      <option value="O+">O+</option>
+                      <option value="O-">O-</option>
+                      <option value="A+">A+</option>
+                      <option value="A-">A-</option>
+                      <option value="B+">B+</option>
+                      <option value="B-">B-</option>
+                      <option value="AB+">AB+</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="input-field-group">
+                  <label class="input-label">Primary Emergency Phone</label>
+                  <input type="tel" id="inputEmergencyPhone" class="input-box" value="+919876543210" required />
+                </div>
+                <div class="input-field-group">
+                  <label class="input-label">Document ID (Masked)</label>
+                  <input type="text" id="inputDocNumber" class="input-box" value="4829-1029-8472" />
+                </div>
+                <button type="submit" class="btn-modern btn-modern-primary btn-modern-full">
+                  SAVE & UPDATE PASS
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- LEVEL 1 SUB-PAGE: Guide & Agency -->
+          <div id="subpage-sub-guide" class="settings-subpage" style="display: none;">
+            <div class="subpage-nav-bar">
+              <button class="back-btn-pill" onclick="window.touristUI.closeSettingsSubpage()">
+                <span>&larr;</span> Back
+              </button>
+              <strong style="font-size: 15px; color: var(--color-primary-dark);">Guide Information</strong>
+            </div>
+            <div class="clean-card">
+              <div class="input-field-group">
+                <label class="input-label">Guide Full Name</label>
+                <input type="text" id="inputGuideName" class="input-box" value="Suresh Sharma" />
+              </div>
+              <div class="input-field-group">
+                <label class="input-label">Guide Contact Phone</label>
+                <input type="tel" id="inputGuidePhone" class="input-box" value="+919822001122" />
+              </div>
+              <div class="input-field-group">
+                <label class="input-label">Agency Permit Identifier</label>
+                <input type="text" class="input-box" value="HP-FOREST-TREK-8812" readonly />
+              </div>
+              <button type="button" class="btn-modern btn-modern-primary btn-modern-full" onclick="window.touristUI.saveGuideInfo()">
+                CONFIRM GUIDE PAIRING
+              </button>
+            </div>
+          </div>
+
+          <!-- LEVEL 1 SUB-PAGE: Medical Fitness Clearance -->
+          <div id="subpage-sub-medical" class="settings-subpage" style="display: none;">
+            <div class="subpage-nav-bar">
+              <button class="back-btn-pill" onclick="window.touristUI.closeSettingsSubpage()">
+                <span>&larr;</span> Back
+              </button>
+              <strong style="font-size: 15px; color: var(--color-primary-dark);">Medical Fitness</strong>
+            </div>
+            <div class="clean-card">
+              <div class="input-field-group">
+                <label class="input-label">Declared Health Conditions</label>
+                <input type="text" id="inputMedicalConditions" class="input-box" value="Mild Asthma (Inhaler Carried)" />
+              </div>
+              <div class="input-field-group">
+                <label class="input-label">Certifying Physician / Clinic</label>
+                <input type="text" id="inputDoctorName" class="input-box" value="Dr. R. K. Verma (District Hospital)" />
+              </div>
+              <div class="input-field-group">
+                <label class="input-label">Medical Status</label>
+                <div class="pill-badge nominal" style="width: 100%; justify-content: center; padding: 10px;">
+                  VERIFIED CLEARANCE ON RECORD
+                </div>
+              </div>
+              <button type="button" class="btn-modern btn-modern-primary btn-modern-full" onclick="window.touristUI.saveMedicalInfo()">
+                UPDATE MEDICAL DOSSIER
+              </button>
+            </div>
+          </div>
+
+          <!-- LEVEL 1 SUB-PAGE: Battery & Kinematics -->
+          <div id="subpage-sub-battery" class="settings-subpage" style="display: none;">
+            <div class="subpage-nav-bar">
+              <button class="back-btn-pill" onclick="window.touristUI.closeSettingsSubpage()">
+                <span>&larr;</span> Back
+              </button>
+              <strong style="font-size: 15px; color: var(--color-primary-dark);">Battery & Kinematics</strong>
+            </div>
+            <div class="clean-card">
+              <div style="font-size: 13px; line-height: 1.6; margin-bottom: 12px;">
+                <strong>Kinematic Motion Polling Thresholds:</strong><br />
+                &bull; Stationary (&lt; 0.5 m/s): <strong>300s (Battery Saver Mode)</strong><br />
+                &bull; Walking (0.5 - 2.5 m/s): <strong>30s standard interval</strong><br />
+                &bull; Transit (&gt; 2.5 m/s): <strong>10s high-frequency interval</strong>
+              </div>
+              <div class="pill-badge nominal" style="width: 100%; justify-content: center; padding: 10px;">
+                ESTIMATED BATTERY LIFE: 18+ HOURS CONTINUOUS TRACKING
+              </div>
+            </div>
+          </div>
+
+          <!-- LEVEL 1 SUB-PAGE: Evaluator Testing Toolkit -->
+          <div id="subpage-sub-devtools" class="settings-subpage" style="display: none;">
+            <div class="subpage-nav-bar">
+              <button class="back-btn-pill" onclick="window.touristUI.closeSettingsSubpage()">
+                <span>&larr;</span> Back
+              </button>
+              <strong style="font-size: 15px; color: var(--status-danger);">Evaluator Demo Tools</strong>
+            </div>
+            <div class="clean-card" style="border: 2px dashed var(--status-danger);">
+              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+                Use these controls during viva/evaluation to test detection routines:
+              </div>
+              
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <button type="button" class="btn-modern btn-modern-danger btn-modern-full" id="testFallSpikeBtn">
+                  TRIGGER HIGH-G FALL (&gt; 2.5g)
+                </button>
+
+                <button type="button" class="btn-modern btn-modern-secondary btn-modern-full" id="testCliffBreachBtn">
+                  SIMULATE CLIFF PERIMETER BREACH
+                </button>
+
+                <div class="input-field-group" style="margin-top: 8px;">
+                  <label class="input-label">Force Network Failover Tier</label>
+                  <select id="forceNetworkTierSelect" class="input-box">
+                    <option value="TIER_1_IP">Tier 1: High Bandwidth (4G/IP)</option>
+                    <option value="TIER_2_SMS">Tier 2: 1-Bar Cellular (Compact SMS)</option>
+                    <option value="TIER_3_BLE">Tier 3: 0% Coverage (BLE Beacon)</option>
+                  </select>
+                </div>
+
+                <div id="devtoolsLogBox" style="font-family: var(--font-mono); font-size: 10px; background: #0A192F; color: #64FFDA; padding: 10px; border-radius: 8px; max-height: 120px; overflow-y: auto;">
+                  // Test event logs will appear here
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+      <!-- Bottom Navigation Bar (Zero Emojis, Clean Minimalist SVGs) -->
+      <nav class="bottom-nav-bar">
+        <button class="nav-tab-item active" data-screen="screen-home" type="button">
+          <div class="nav-icon-glyph">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
+          </div>
+          <span>SOS / Safe</span>
+        </button>
+        <button class="nav-tab-item" data-screen="screen-map" type="button">
+          <div class="nav-icon-glyph">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+          </div>
+          <span>Radar</span>
+        </button>
+        <button class="nav-tab-item" data-screen="screen-pass" type="button">
+          <div class="nav-icon-glyph">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M2 4v16h20V4H2zm2 2h16v3H4V6zm16 12H4v-7h16v7z"/></svg>
+          </div>
+          <span>Digital Pass</span>
+        </button>
+        <button class="nav-tab-item" data-screen="screen-settings" type="button">
+          <div class="nav-icon-glyph">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          </div>
+          <span>Settings</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 30-Second Abort Countdown Siren Modal -->
+  <div id="sirenCountdownModal" class="siren-modal-overlay" style="display: none;">
+    <div class="siren-modal-card">
+      <div class="pill-badge critical" style="margin-bottom: 8px;">INCAPACITATION DETECTED</div>
+      <h2 style="color: var(--status-danger); font-size: 18px;">FALL IMPACT DETECTED</h2>
+      <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+        Automatic distress SOS will be dispatched in:
+      </p>
+      <div id="sirenTimerDisplay" class="siren-timer-num">30</div>
+      <button id="cancelSirenBtn" class="btn-modern btn-modern-primary btn-modern-full" style="height: 52px; font-size: 15px;" type="button">
+        I AM OK - CANCEL SOS
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/raycasting.js"></script>
+  <script src="/js/crypto-util.js"></script>
+  <script src="/js/tourist-app.js?v=2.2"></script>
+</body>
+</html>

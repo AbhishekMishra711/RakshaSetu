@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+mobile/node_modules/
+
+# Environment files (Keep your database credentials and secrets private)
+.env
+.env.local
+.env.*.local
+
+# Expo & Mobile builds
+.expo/
+mobile/.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+
+# Native folders (managed by Expo)
+/ios
+/android
+
+# Logs & Temp files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS & Editor generated files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

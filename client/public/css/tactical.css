@@ -1,0 +1,542 @@
+/* ==========================================================================
+   RAKSHASETU MODERN SAFETY ECOSYSTEM - BRAND COLOR SYSTEM
+   Specified Palette:
+   - #0D47A1 : Deep Navy Blue (Primary Actions, Headers, Brand Identity)
+   - #2196F3 : Vibrant Blue (Highlights, Active States, Secondary Actions)
+   - #90CAF9 : Sky Blue (Borders, Soft Accents, Selected Tabs)
+   - #E3F2FD : Ice Blue (Background, Subtle Containers, Pill Badges)
+   - #FFF8F0 : Warm Ivory / Cream (Card Backgrounds, Crisp Containers)
+   ========================================================================== */
+
+:root {
+  --color-primary-dark: #274D74;
+  --color-primary: #3368A0;      /* #3368A0 Navy */
+  --color-primary-light: #66A3BF;/* #66A3BF Muted Blue */
+  --color-ice-blue: #E8F0F7;
+  --color-warm-white: #F8F6F0;
+  
+  --bg-app: #F2EFE7;            /* #F2EFE7 Clean Canvas */
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F8F6F0;
+  
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+  
+  --border-card: #DCD7CB;
+  --border-focus: #3368A0;
+  
+  --status-danger: #BD4444;     /* #BD4444 Pastel Red */
+  --status-danger-bg: #FDF0EE;
+  --status-success: #16A34A;
+  --status-success-bg: #F0FDF4;
+  --status-warning: #E76F51;     /* #E76F51 Terracotta */
+  --status-warning-bg: #FEF3F0;
+  
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Roboto Mono", Menlo, Consolas, monospace;
+  
+  --shadow-sm: 0 2px 4px rgba(30, 41, 59, 0.05);
+  --shadow-md: 0 4px 12px rgba(30, 41, 59, 0.08);
+  --shadow-lg: 0 10px 24px rgba(30, 41, 59, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   MOBILE PHONE DEVICE FRAME (Native App Feel on Desktop, Fullscreen on Phone)
+   ========================================================================== */
+.phone-viewport-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .phone-viewport-wrapper {
+    padding: 0;
+  }
+}
+
+.mobile-phone-frame {
+  width: 100%;
+  max-width: 420px;
+  height: 860px;
+  background-color: #FFFFFF;
+  border-radius: 36px;
+  box-shadow: 0 20px 40px rgba(13, 71, 161, 0.18), 0 0 0 10px #1E293B;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+@media (max-width: 600px) {
+  .mobile-phone-frame {
+    max-width: 100%;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+  }
+}
+
+/* Mobile Status Notch */
+.phone-status-notch {
+  background-color: var(--color-primary-dark);
+  color: var(--color-ice-blue);
+  padding: 8px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  user-select: none;
+}
+
+/* App Header */
+.app-header-bar {
+  background-color: var(--color-primary-dark);
+  color: var(--text-inverse);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-brand-title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.app-brand-sub {
+  font-size: 11px;
+  color: var(--color-primary-light);
+  font-weight: 500;
+}
+
+/* Scrollable Screen Body */
+.mobile-screen-body {
+  flex: 1;
+  overflow-y: auto;
+  background-color: var(--bg-app);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav-bar {
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--border-card);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  box-shadow: 0 -4px 12px rgba(13, 71, 161, 0.04);
+}
+
+.nav-tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 0;
+  transition: color 0.15s ease;
+}
+
+.nav-tab-item.active {
+  color: var(--color-primary-dark);
+}
+
+.nav-tab-item.active .nav-icon-glyph {
+  background-color: var(--color-ice-blue);
+  color: var(--color-primary-dark);
+}
+
+.nav-icon-glyph {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+/* ==========================================================================
+   CARDS & CONTAINERS
+   ========================================================================== */
+.clean-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.clean-card.warm {
+  background-color: var(--color-warm-white);
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+/* Badges & Status Pills */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.pill-badge.nominal {
+  background-color: var(--status-success-bg);
+  color: var(--status-success);
+  border: 1px solid #A5D6A7;
+}
+
+.pill-badge.critical {
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger);
+  border: 1px solid #FFCDD2;
+}
+
+.pill-badge.warning {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning);
+  border: 1px solid #FFE0B2;
+}
+
+.pill-badge.primary {
+  background-color: var(--color-ice-blue);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-primary-light);
+}
+
+/* ==========================================================================
+   SOS PULSE BUTTON (Clean, Modern, One-Touch)
+   ========================================================================== */
+.sos-button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.main-sos-btn {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #D32F2F 0%, #B71C1C 100%);
+  border: 8px solid #FFEBEE;
+  box-shadow: 0 12px 28px rgba(211, 47, 47, 0.35);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 8px solid rgba(255, 205, 210, 0.8);
+  outline: none;
+  transition: transform 0.1s ease;
+}
+
+.main-sos-btn:active {
+  transform: scale(0.96);
+}
+
+.sos-label-text {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.sos-sub-instruction {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 4px;
+  color: #FFCDD2;
+}
+
+/* ==========================================================================
+   NESTED HIERARCHICAL SETTINGS (Like Instagram / iOS Settings)
+   ========================================================================== */
+.settings-menu-list {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 14px;
+}
+
+.settings-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-card);
+  cursor: pointer;
+  background-color: #FFFFFF;
+}
+
+.settings-menu-item:last-child {
+  border-bottom: none;
+}
+
+.settings-menu-item:active {
+  background-color: var(--color-ice-blue);
+}
+
+.settings-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settings-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: var(--color-ice-blue);
+  color: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.settings-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.settings-item-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.settings-arrow {
+  color: var(--color-primary-light);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* Sub-Page Navigation Bar */
+.subpage-nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.back-btn-pill {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-card);
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   BUTTONS & FORM INPUTS
+   ========================================================================== */
+.btn-modern {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-modern-primary {
+  background-color: var(--color-primary-dark);
+  color: #FFFFFF;
+}
+
+.btn-modern-primary:active {
+  background-color: #0A3880;
+}
+
+.btn-modern-secondary {
+  background-color: var(--color-ice-blue);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-primary-light);
+}
+
+.btn-modern-danger {
+  background-color: var(--status-danger);
+  color: #FFFFFF;
+}
+
+.btn-modern-full {
+  width: 100%;
+}
+
+.input-field-group {
+  margin-bottom: 14px;
+}
+
+.input-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.input-box {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-card);
+  background-color: #FFFFFF;
+  color: var(--text-main);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+.input-box:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.15);
+}
+
+/* ==========================================================================
+   MODAL DIALOG (High-Contrast Abort Siren)
+   ========================================================================== */
+.siren-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(11, 37, 69, 0.85);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.siren-modal-card {
+  background-color: #FFFFFF;
+  border-radius: 24px;
+  border: 4px solid var(--status-danger);
+  max-width: 380px;
+  width: 100%;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.3);
+}
+
+.siren-timer-num {
+  font-family: var(--font-mono);
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--status-danger);
+  margin: 12px 0;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   AUTHORITY DASHBOARD (Desktop Wide Layout with Same Color Palette)
+   ========================================================================== */
+.authority-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.authority-top-nav {
+  background-color: var(--color-primary-dark);
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 16px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.authority-grid-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 992px) {
+  .authority-grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+#gisMapContainer {
+  width: 100%;
+  height: 600px;
+  border-radius: 18px;
+  border: 2px solid var(--border-card);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}

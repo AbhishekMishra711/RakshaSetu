@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "RakshaSetu",
+    "slug": "rakshasetu-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0D1117",
+    "splash": {
+      "backgroundColor": "#0D1117"
+    },
+    "android": {
+      "package": "org.rakshasetu.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "VIBRATE",
+        "HIGH_SAMPLING_RATE_SENSORS"
+      ]
+    }
+  }
+}

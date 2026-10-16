@@ -1,0 +1,223 @@
+A Survey and Analysis of Smart Tourist Safety Monitoring Systems: Existing Approaches, Technologies, and Research Gaps
+Omkar ShingoteDepartment of Computer EngineeringPadmabhushan Vasantdada Patil College of EngineeringMumbai, Indiavu2f2324012@pvppcoe.ac.in
+Sneha PatilDepartment of Computer EngineeringPadmabhushan Vasantdada Patil College of EngineeringMumbai, Indiavu2f2324010@pvppcoe.ac.in
+Abhishek MishraDepartment of Computer EngineeringPadmabhushan Vasantdada Patil College of EngineeringMumbai, Indiavu2f2324006@pvppcoe.ac.in
+Aryan FursuleDepartment of Computer EngineeringPadmabhushan Vasantdada Patil College of EngineeringMumbai, Indiavu2f2324032@pvppcoe.ac.in
+Abstract— Ensuring traveler personal safety and physical security is a paramount concern for modern municipal administrations and smart tourism frameworks. Despite growing infrastructure, tourists frequently navigate unfamiliar environments, traverse ecologically sensitive terrains, face linguistic barriers, and remain vulnerable to medical emergencies, crime, and crowd crush disasters. This paper presents an exhaustive, structured survey and comparative analysis of ten foundational research works published between 2011 and 2026 addressing intelligent tourist safety monitoring. We establish a seven-dimension taxonomy evaluating location-based tracking, virtual geofencing, emergency distress (SOS) signaling, authority monitoring consoles, AI risk analytics, blockchain identity, and crowd forecasting. Through rigorous qualitative and quantitative benchmarking, this survey analyzes hardware stacks, computational methodologies, and failure modes across mobile, IoT sensor, and cloud paradigms. Furthermore, we articulate five foundational open research challenges spanning hybrid communication failover, passive biometric distress detection, dynamic polygonal geofencing, sovereign identity privacy, and inter-agency dispatch orchestration to guide the engineering of resilient, next-generation tourist safety platforms.
+Index Terms— Artificial intelligence, blockchain identity, crowd safety management, emergency response, geofencing, GPS tracking, Internet of Things (IoT), tourist safety monitoring.
+I. INTRODUCTION
+The global tourism industry serves as a vital economic catalyst, cultural bridge, and trade accelerator. However, traveler physical security has become an urgent concern for municipal administrations and law enforcement globally. Tourists navigate unfamiliar geographic territories, often lacking situational awareness regarding local crime hotspots, environmental hazards, meteorological threats, and emergency service protocols. In dense heritage complexes, urban centers, and remote trails, visitors face heightened exposure to physical disorientation, medical distress, theft, scams, and crowd-related crush catastrophes. Guaranteeing tourist well-being is therefore a foundational prerequisite for sustainable regional tourism.
+Historically, tourist safety management has relied on manual, reactive mechanisms such as static information kiosks, printed maps, physical police patrols, warning signs, and emergency hotlines. These traditional approaches exhibit severe spatial coverage limitations across rugged terrains. Furthermore, manual reporting introduces critical latency during crises, as disoriented tourists must first identify their coordinates and overcome linguistic barriers to summon aid. Crucially, conventional security measures mobilize responders only after an incident has escalated, lacking proactive capabilities to detect anomalies or hazardous crowd congestions in advance.
+To mitigate these vulnerabilities, the convergence of the Internet of Things (IoT), mobile computing, satellite navigation, and artificial intelligence has fostered intelligent tourist safety platforms. Smartphones equipped with GPS receivers, cellular radios, and motion sensors serve as ubiquitous personal safety terminals. Concurrently, Low-Power Wide-Area Networks (LPWAN) like LoRaWAN, Short-Range Bluetooth Low Energy (BLE) beacons, RFID, and edge computing facilitate long-range and off-grid tracking. When combined with machine learning and Geographic Information Systems (GIS), these technologies enable continuous risk assessment, trajectory anomaly detection, and automated distress routing.
+Despite extensive literature, existing research remains fragmented across isolated technological silos—ranging from mobile distress apps to specialized LPWAN tracking nodes, crowd density models, and cryptographic identity ledgers. Prior reviews often conflate general commercial tourism services (booking engines, recommendations) with dedicated physical safety and disaster response. This paper presents an exhaustive survey of ten foundational research studies [1]–[10] published between 2011 and 2026. The scope is strictly analytical: we evaluate hardware architectures, computational methodologies, operational constraints, and failure modes across mobile, IoT, and cloud paradigms without proposing a proprietary artifact.
+The remainder of this paper is organized as follows. Section II presents an extensive literature review categorizing existing tourist safety systems across seven technological dimensions. Section III conducts an in-depth comparative analysis of existing systems, evaluating research objectives, methodologies, and operational trade-offs alongside comprehensive comparative evaluation matrices (Table I and Table II). Section IV presents a critical discussion of overarching architectural patterns, collective strengths, and system vulnerabilities, integrated with an empirical graphical evaluation of research trends. Section V delineates persistent research gaps and open engineering challenges. Finally, Section VI concludes the paper.
+II. LITERATURE REVIEW: TAXONOMY OF TOURIST SAFETY APPROACHES
+A. Tourist Safety Monitoring and Early-Warning Systems
+Tourist safety monitoring and proactive early-warning mechanisms have evolved from descriptive, reactive incident logs into automated, multi-tiered supervisory frameworks. Patel et al. [1] investigated the operational challenges associated with tourist disorientation and delayed incident reporting in densely populated travel destinations. The authors proposed an integrated tourist safety monitoring and incident response architecture leveraging mobile terminals, GPS positioning, and cloud-hosted incident routing to establish direct communications between distressed travelers and police personnel. However, continuous high-bandwidth cellular telemetry represents an acute vulnerability in remote terrains where network attenuation induces telemetry blackouts.
+Addressing macroscopic crowd dynamics, Yin et al. [5] examined stampede and crush risks in high-capacity Chinese scenic attractions. Rather than tracking individual coordinates, the authors constructed a quantitative safety forecasting framework combining Analytic Hierarchy Process (AHP), Entropy Weighting, Back-Propagation Neural Networks (BPNN), and a Grey Model GM(1,1). While achieving high crowd safety prediction accuracy (composite index 82.49), the system remains detached from micro-level individual distress. Bridging municipal governance with citizen surveillance, Tripathy et al. [10] formulated the 'iTour' framework for smart cities, interconnecting mobile tourists, police dispatchers, registered city transport, and citizen volunteers to deliver context-aware hazard warnings, though its efficacy relies heavily on dense municipal IoT infrastructure.
+B. Location-Based and GPS Tourist Monitoring
+Continuous geographical positioning constitutes the operational backbone of modern tourist safety architectures. Yarrabothu and Thota [2] engineered 'Abhaya', an Android-based personal security application tailored for vulnerable individuals. Upon a single-touch trigger, the application captures high-precision GPS coordinates, formats them into a Google Maps URL, and executes an automated SMS dispatch loop to predefined emergency contacts at recurring five-minute intervals. While functional without mobile data connections, reliance on standard GSM cellular networks renders it ineffective in deep wilderness zones. Furthermore, continuous background GPS polling accelerates battery depletion during prolonged emergencies.
+To overcome energy constraints and cellular dependence, Ahmed et al. [6] developed an edge-assisted LoRaWAN geofencing system utilizing an adaptive kinematic GPS sampling algorithm that modulates location polling based on subject velocity and boundary proximity. Field trials demonstrated line-of-sight telemetry exceeding 10 km with multi-week battery longevity, though LoRaWAN's restricted payload capacity precludes voice or multimedia transmission. In urban settings, mobile cloud APIs dominate: Jaya et al. [9] implemented a Child Tracking System (CTS) utilizing Google Maps and Firebase to stream coordinates, while Patel et al. [1] computed Euclidean and spherical distances to nearby police precincts. The literature demonstrates a fundamental trade-off: consumer mobile tracking [1], [2], [9] provides rich interfaces but suffers high energy drain and network vulnerability, whereas dedicated LPWAN nodes [6] offer superior transmission range and battery autonomy at the cost of constrained data bandwidth.
+C. Geofencing and Restricted / High-Risk Zone Monitoring
+Geofencing mechanisms establish virtual boundaries around physical geographical areas to automatically trigger alerts when monitored individuals enter hazardous zones or deviate from approved paths. Zhang et al. [4] investigated tourist flow control and restricted-area intrusion detection within natural scenic spots using Radio-Frequency Identification (RFID). Passive RFID electronic tickets carried by tourists are detected by directional reader antennas guarding dangerous cliffs and ecologically sensitive zones, triggering immediate violation alarms at a central server. While energy-free for visitors, tracking remains discontinuous, leaving tourists unmonitored between fixed reader gates.
+In contrast, algorithmic software geofencing provides continuous spatial enforcement across arbitrary terrains. Jaya et al. [9] implemented radial circular geofences using the Haversine trigonometric formulation: the great-circle distance d between tourist coordinates (φ₁, λ₁) and geofence center (φ₂, λ₂) is calculated as d = 2R · arcsin(sqrt(sin²(Δφ/2) + cos φ₁ · cos φ₂ · sin²(Δλ/2))), where R ≈ 6,371 km. When d exceeds the threshold radius, automated perimeter departure alerts are dispatched. To overcome the limitations of simplistic circular buffers over irregular terrains, Ahmed et al. [6] executed edge-based polygonal geofencing via the Point-in-Polygon (PIP) ray-casting algorithm, casting a horizontal ray from the GPS coordinate and counting boundary segment intersections to detect hazardous breaches. Patel et al. [1] similarly applied cloud-configured virtual polygons around urban crime hotspots, confirming that polygonal boundaries offer superior geographic fidelity over circular approximations.
+D. Emergency Distress Signaling and Incident Response
+The efficacy of emergency response architectures depends on the latency, reliability, and precision of distress signaling. In personal safety systems, panic-button (SOS) mechanisms represent the primary active defense. Yarrabothu and Thota [2] implemented a single-touch GUI button initiating an outbound voice call to a designated contact while concurrently launching an automated SMS coordinate broadcast loop. However, the system lacks automated distress detection; unconscious or incapacitated victims cannot trigger aid.
+Addressing cellular dead-zones in rugged Himalayan trails, Sood [3] developed the 'VOYAGER' system, combining an Android client with solar-powered BLE micro-kiosks deployed along trekking routes. Stranded tourists retrieve cached emergency directories, first-aid protocols, and evacuation routes via local Bluetooth (10–30 m range), leaving an auditable breadcrumb trail for rescue teams. At the institutional tier, Patel et al. [1] routed mobile SOS triggers to an administrative police dashboard that triages incidents by severity, while Tripathy et al. [10] dispatched distress notifications simultaneously to municipal police, nearest hospitals, and verified local citizen volunteers. These works confirm that multi-agency routing [1], [10] significantly improves coordination over peer-to-peer SMS [2].
+E. Intelligent Surveillance and Authority-Side Monitoring
+Centralized administrative surveillance consoles provide law enforcement and park managers with operational situational awareness. Patel et al. [1] designed a role-based web dashboard rendering real-time tourist density heatmaps, breadcrumb trajectories, and active incident alerts on an interactive GIS map, enabling dispatchers to track emergency units. In scenic park management, Zhang et al. [4] aggregated RFID checkpoint counts over a local area network to monitor tourist carrying capacities, triggering administrative alarms when site congestion threatened structural or environmental safety.
+From an urban governance perspective, Assis et al. [7] formulated a spatial decision-support model correlating tourist concentrations with community safety well-being in Lisbon, Portugal. By integrating municipal open data (police crime reports, emergency healthcare locations, tourist points of interest) through spatial clustering, the authors mapped safety topologies to optimize police patrol allocations. These studies emphasize that authority consoles are indispensable for coordinated triage, yet they frequently operate in isolation from tourist-facing mobile applications.
+F. AI/ML-Based Tourist Safety and Risk Assessment
+Artificial intelligence and machine learning applications in tourist safety focus primarily on predictive risk scoring, trajectory anomaly detection, and crowd congestion forecasting. Yin et al. [5] established a non-linear safety forecasting model utilizing Back-Propagation Neural Networks (BPNN) trained on multi-dimensional indicators (crowd density, pedestrian velocity, psychological stress metrics, facility capacities), achieving high predictive accuracy that gives park authorities critical lead-time to execute crowd diversion protocols.
+Complementing macroscopic crowd modeling, Assis et al. [7] applied spatial econometric regression to compute parish-level Community Safety Well-Being (CSWB) indices, proving statistically that proximity to emergency infrastructure and surveillance corridors correlates with reduced tourist victimization. In mobile architectures, Patel et al. [1] conceptualized cloud-based trajectory anomaly detection to flag prolonged immobility or velocity anomalies that may indicate falls or medical distress. Nevertheless, machine learning implementations remain almost entirely centralized on cloud servers, with edge-based inference on tourist wearables remaining unexplored.
+G. Blockchain, Digital Identity, and Secure Tourist Identification
+A vital yet frequently overlooked dimension of tourist safety is verifiable identification and privacy preservation. In conventional architectures, user identities, emergency medical profiles, and location traces are stored in centralized databases vulnerable to data breaches. Imtiaz et al. [8] addressed these vulnerabilities by developing a decentralized smart identity management system leveraging Ethereum blockchain smart contracts, IPFS distributed storage, and SHA-256 Merkle tree verification. Tourist credentials are encrypted and validated via Decentralized Identifiers (DIDs) without exposing raw personal data.
+Tripathy et al. [10] similarly highlighted the necessity of secure digital tourist smart cards for cross-agency identity verification in transit, healthcare, and lodging. However, comparative analysis reveals a sharp architectural disconnect: while Imtiaz et al. [8] provide robust tamper-proof identity verification, their system lacks physical location tracking, geofencing, and emergency SOS mechanisms. Conversely, tracking-focused systems [1], [2], [6], [9] store sensitive tourist location traces in unencrypted plaintext databases or broadcast them across unencrypted cellular channels, exposing critical privacy risks.
+III. COMPARATIVE ANALYSIS OF EXISTING SYSTEMS
+A. Comparative Synthesis of Methodologies and Operational Frameworks
+A comparative analysis of the ten reviewed studies reveals significant divergence in operational scope, architectural topology, and target environments. Mobile-centric architectures [1], [2], [9] prioritize individual traveler survival by leveraging smartphone operating system services (Android SDK, LocationManager) to execute rapid distress signaling and continuous satellite tracking. While minimizing user hardware costs, these systems exhibit absolute dependence on commercial cellular network towers and smartphone battery reserves. Conversely, hardware-centric localized networks [3], [4], [6] shift the sensing burden to dedicated edge nodes—such as directional RFID antennas [4], solar-powered BLE micro-kiosks [3], or long-range LoRaWAN transceivers [6]. These implementations achieve exceptional power efficiency and function off-grid, but suffer from constrained physical range [3], discontinuous checkpoint coverage [4], or sub-kilobit transmission payloads that prohibit voice and multimedia dispatch [6].
+At the macroscopic and analytical tier, research shifts from individual physical tracking to systemic predictive governance. Yin et al. [5] and Assis et al. [7] formulate advanced statistical and machine learning methodologies—specifically multi-criteria AHP-Entropy weighting coupled with Back-Propagation Neural Networks [5] and spatial GIS econometrics [7]—to anticipate crowd crushes and delineate high-risk urban sectors. Finally, decentralized cryptographic protocols [8] introduce sovereign, tamper-proof identity verification via Ethereum smart contracts, yet completely lack physical positioning or emergency alert capabilities. Table I synthesizes the authors' approaches and primary findings across all ten foundational studies, while Table II compares their specific technological capabilities, positioning methods, and operational limitations.
+B. Critical Technological and Operational Trade-Offs
+Cross-cutting evaluation of the reviewed systems reveals acute trade-offs across three primary operational axes. First, in wireless communications, high-bandwidth cellular networks (4G/LTE) enable rich multimedia and instant cloud synchronization in urban centers [1], [9], but fail completely in remote mountainous or subterranean environments where network attenuation causes total communication blackout. In contrast, LPWAN protocols (LoRaWAN) [6] provide robust coverage across 10–15 km with multi-week battery longevity, yet their constrained payload capacity (<242 bytes) precludes voice calls or rich telemetry.
+Second, in positioning and boundary enforcement, consumer GPS polling incurs heavy current consumption (15–30 mA), draining smartphone batteries within hours during active search-and-rescue operations. Furthermore, while circular geofencing [9] is lightweight, it fails to conform to irregular physical hazard boundaries such as cliffs and rivers, necessitating edge-computed polygonal ray-casting [6]. Third, in emergency response, the literature remains sharply divided between simplistic peer-to-peer SMS broadcasts [2] that lack administrative verification, and complex multi-agency dispatch frameworks [1], [10] whose operational efficacy is strictly bounded by centralized server uptime and municipal infrastructure investments.
+TABLE ICOMPARISON OF REVIEWED STUDIES
+Reference
+Authors
+Approach of Author
+Key Findings
+Smart Tourist Safety Monitoring & Incident Response System [1]
+A. Patel, V. Kumar, and S. Maurya
+Mobile GPS coordinate streaming, automated alert routing, cloud analytics, and police dashboard for rapid incident dispatch.
+Real-time incident categorization and direct police routing; vulnerable to remote cellular attenuation.
+ABHAYA: An Android App for the Safety of Women [2]
+R. S. Yarrabothu and B. Thota
+Single-touch mobile trigger executing GPS acquisition, automated SMS dispatch loop with Google Maps URLs, and voice calls.
+Guaranteed 5-min SMS coordinate broadcasts without mobile data; strictly dependent on GSM towers without authority triage.
+Intelligent Mobile Based Tourist Assistance System [3]
+R. Sood
+VOYAGER system coupling an Android mobile client with physical BLE micro-kiosks deployed along remote trekking trails.
+Localized trail navigation and offline emergency contact lookup; range strictly limited to 10–30 m without wide-area tracking.
+Study of a Scenic Spot Tourist Location System Based on RFID [4]
+Y.-Q. Zhang, H. Zhang, and L.-J. Huang
+Passive RFID electronic tickets monitored by directional reader antennas at scenic junctions and restricted boundary gates.
+Zero-power checkpoint tracking and area-entry breach alarms; discrete tracking leaves visitors unmonitored between gates.
+Safety Forecasting & Early Warning of Tourist Crowds in China [5]
+J. Yin, Y. Bi, X.-M. Zheng, and R.-C. Tsaur
+Multi-dimensional crowd forecasting integrating AHP, Entropy Weighting, BP Neural Networks, and Grey Model GM(1,1).
+High non-linear prediction accuracy for crowd safety indices (score 82.49); operates strictly at macro-crowd level.
+LoRaWAN Geofencing System for Remote Vulnerable Monitoring [6]
+S. T. Ahmed, A. A. Ahmed, et al.
+Low-power microcontroller with adaptive kinematic GPS sampling and edge Point-in-Polygon (PIP) ray-casting over LoRaWAN.
+10+ km line-of-sight coverage with multi-week battery life; sub-kbps payload prohibits voice or rich multimedia streams.
+Community Safety Well-Being and Touristic Spots: Open Data Model [7]
+D. Assis, M. de Castro Neto, and M. Motta
+Spatial econometrics and GIS regression modeling over municipal open data (police crime reports, emergency services, POIs).
+Formulated parish-level safety well-being indices identifying high-risk zones; purely retrospective without real-time tracking.
+Smart Identity Management System Using Blockchain Technology [8]
+A. Imtiaz, R. G. Rozario, et al.
+Decentralized identifier (DID) framework using Ethereum smart contracts, IPFS distributed storage, and SHA-256 Merkle trees.
+Tamper-proof, sovereign credential verification without centralized single points of failure; lacks physical tracking or SOS.
+Geofence Alerts Application with GPS Tracking for Children (CTS) [9]
+M. I. Jaya, G. X. Tong, et al.
+Android mobile client integrating Google Maps API, Google Geofencing API, and Haversine circular boundary computations.
+Automated push alerts upon radial boundary departure; high GPS battery drain, cellular dependence, and circular limits.
+iTour: An IoT Framework for Tourist Mobility in Smart Cities [10]
+A. K. Tripathy, P. K. Tripathy, et al.
+Multi-tier IoT framework interconnecting mobile tourists, municipal administration, law enforcement, and citizen volunteers.
+Proactive hazard advisories, verified digital smart cards, and coordinated emergency routing; requires dense IoT infrastructure.
+TABLE IITECHNOLOGY AND FUNCTIONAL CAPABILITY MATRIX
+Reference
+GPS / Loc.
+Geofence
+SOS Alert
+AI / ML
+Blockchain
+Risk Model
+Authority
+Primary Limitations
+Patel et al. [1]
+Continuous
+Cloud virtual
+Direct to police
+Cloud anomaly
+No
+Categorical
+Police dashboard
+Cellular dependence; battery drain
+Yarrabothu & Thota [2]
+Periodic SMS
+No
+SMS loop & call
+No
+No
+No (Binary)
+No (Personal)
+GSM dependent; manual trigger
+Sood [3]
+Offline BLE
+No
+Local BLE kiosk
+No
+No
+No
+Standalone kiosk
+Short 10–30 m range; no remote SOS
+Zhang et al. [4]
+Passive RFID
+RFID gate
+No
+No
+No
+Zone violation
+LAN server
+Discontinuous gate tracking only
+Yin et al. [5]
+Macro count
+No
+No
+BPNN & Grey
+No
+Index (0–100)
+Scenic console
+Macroscopic; no individual distress
+Ahmed et al. [6]
+Kinematic
+Edge PIP polygon
+No
+Adaptive sampling
+No
+Boundary trigger
+Cloud dashboard
+Sub-kbps bandwidth; no voice/video
+Assis et al. [7]
+Municipal GIS
+No
+No
+Spatial regression
+No
+CSWB index
+Urban GIS
+Retrospective; no real-time tracking
+Imtiaz et al. [8]
+No
+No
+No
+No
+Ethereum DID
+No
+Smart contract
+Identity only; no tracking or SOS
+Jaya et al. [9]
+Continuous
+Haversine radial
+Push alert
+No
+No
+Radial breach
+Supervisor app
+Heavy battery drain; circular only
+Tripathy et al. [10]
+Smart City
+No
+Multi-agency
+Predictive analytics
+Smart card ID
+Contextual
+Municipal police
+High municipal infrastructure cost
+IV. DISCUSSION
+A. Macro Research Trends and Architectural Evolution
+A holistic temporal analysis of the ten reviewed studies reveals a 15-year evolutionary trajectory in tourist safety engineering (2011–2026), as illustrated in Fig. 1. Early exploratory efforts between 2011 and 2015 focused on foundational hardware implementations, such as discrete RFID checkpoint gates [4] and rudimentary smartphone SMS distress loops [2]. Between 2017 and 2020, research momentum shifted toward localized wireless micro-kiosks [3], smart city IoT integrations [10], and mathematical crowd risk forecasting models [5], [7]. The most recent phase (2021–2026) reflects an era of specialized technological convergence, integrating mobile geofencing APIs [9], decentralized blockchain identity ledgers [8], ultra-long-range LoRaWAN telemetry [6], and AI-assisted cloud incident response [1]. This progression highlights a permanent shift from isolated, local sensing mechanisms toward distributed, intelligent, and multi-tier supervisory architectures.
+Fig. 1. Publication timeline and technological evolution of tourist safety research (2011–2026).
+B. Technology Adoption Patterns and Functional Disparities
+Fig. 2 presents the quantitative adoption rates of core technologies and functional capabilities across the surveyed literature. Satellite GPS positioning and authority-facing monitoring dashboards emerge as the most widely implemented capabilities, each adopted by 60% of the reviewed works (6 of 10 studies). Active emergency SOS distress mechanisms and formal risk/safety assessment models are each incorporated in 50% of the literature (5 of 10 studies). Geofencing boundary enforcement and artificial intelligence/machine learning methods are present in 40% of the studies (4 of 10). In sharp contrast, decentralized blockchain-based identity management represents the least adopted capability, present in only 20% of existing works (2 of 10). This empirical distribution exposes a critical architectural imbalance: while researchers have prioritized real-time physical tracking and administrative visualization, sovereign data privacy, tamper-proof identification, and predictive edge machine intelligence remain severely underrepresented.
+Fig. 2. Technology and functional capability adoption rate across surveyed literature.
+C. Architectural Deployment Modalities and Hardware Trade-Offs
+Fig. 3 illustrates the distribution of foundational architectural modalities across the reviewed literature. Mobile-centric applications [1], [2], [9] and dedicated IoT/LPWAN sensor networks [3], [4], [6] each account for 30% of the surveyed works, while macroscopic mathematical/GIS modeling frameworks [5], [7] and decentralized identity/smart city ecosystems [8], [10] each constitute 20%. This distribution underscores the profound fragmentation of the field: mobile applications offer high accessibility but drain device batteries and fail in off-grid environments; dedicated sensor hardware provides rugged autonomy but lacks rich user feedback interfaces; and mathematical models deliver predictive depth but lack micro-level physical deployment.
+Fig. 3. Distribution of architectural modalities across reviewed works.
+D. Collective Strengths and Critical Systemic Vulnerabilities
+The collective body of reviewed research demonstrates significant engineering triumphs, notably in establishing continuous GPS tracking, automated incident routing to municipal authorities [1], [10], long-range energy-efficient edge geofencing [6], and non-linear crowd stampede forecasting [5]. However, three critical systemic vulnerabilities persist across the literature. First, existing architectures suffer from communication brittleness, exhibiting single-network dependence (pure cellular or pure LPWAN) with zero hybrid failover capabilities. Second, emergency signaling remains almost entirely dependent on conscious manual triggers, leaving unconscious or incapacitated victims without recourse. Third, location telemetry is overwhelmingly broadcast or stored in plaintext, exposing travelers to severe privacy violations and unauthorized surveillance.
+V. RESEARCH GAPS AND OPEN CHALLENGES
+A. Resilient Multi-Tiered Hybrid Failover Communications
+A critical technological gap in existing literature is the absence of resilient, multi-tiered hybrid communication failover mechanisms. Current architectures exhibit absolute single-protocol dependence: they either rely entirely on commercial cellular networks (4G/LTE/5G) [1], [2], [9] or exclusively on localized radio frequencies and LPWAN protocols (BLE, RFID, LoRaWAN) [3], [4], [6]. When a cellular-dependent mobile client enters deep wilderness canyons or remote national parks, the system experiences catastrophic telemetry blackouts. Conversely, LPWAN-only architectures cannot leverage high-throughput broadband channels available in urban zones. Future platforms require an adaptive dual-stack transceiver framework capable of autonomously switching between cellular IP, LoRaWAN, and satellite distress beacons based on real-time link quality indicators (LQI).
+B. Passive, Autonomous, and Biometric Distress Detection
+Existing emergency response mechanisms suffer from an absolute reliance on conscious, manual activation. Every reviewed personal safety application [1], [2], [3] requires the victim to physically unlock their smartphone and depress a GUI or hardware panic button. This manual trigger paradigm fails catastrophically during traumatic events—such as sudden medical incapacitation (cardiac arrest, hypothermia), falls resulting in unconsciousness, or violent assaults where the victim's device is immediately confiscated. A foundational open challenge is engineering zero-interaction distress detection via wearable biometric sensors (photoplethysmography heart-rate anomalies, galvanic skin response spikes) and inertial motion classifiers (tri-axial accelerometer fall detection) to trigger autonomous distress signals.
+C. Dynamic, Topography-Aware Non-Convex Polygonal Geofencing
+Current spatial boundary enforcement methods are restricted to static circular buffers [9] or computationally intensive manual polygon configurations [1], [6]. Circular geofences fail to conform to the irregular geometry of natural hazards (such as winding riverbanks, mountain ridges, and narrow trekking paths), generating frequent false alarms or dangerous blind spots. Furthermore, existing systems lack temporal and environmental dynamism; boundary radii remain static regardless of changing weather conditions, flash flood warnings, or nocturnal wildlife movements. Future research must develop dynamic, topography-aware non-convex polygonal geofencing engines that adaptively modulate virtual boundary thresholds based on real-time environmental context and terrain elevation models.
+D. Privacy-Preserving Sovereign Digital Identity and Credential Verification
+A pervasive architectural conflict exists between location tracking and traveler privacy. Current safety tracking systems [1], [2], [6], [9] store tourist identities, emergency contacts, and continuous coordinate histories in centralized relational databases or broadcast them across unencrypted cellular channels, exposing tourists to data breaches and persistent surveillance. While Imtiaz et al. [8] formulate a decentralized Ethereum blockchain identity ledger, their system operates completely detached from real-time physical monitoring. A fundamental open challenge is synthesizing zero-knowledge proofs (ZKPs) and decentralized identifiers (DIDs) with real-time location tracking, enabling authorities to verify tourist safety credentials and dispatch emergency assistance without permanently recording or exposing granular personal location traces.
+E. Automated Multi-Agency Dispatch and Institutional Interoperability
+In existing implementations, distress signals are either routed exclusively to private familial contacts via SMS [2] or confined to a single municipal department's proprietary dashboard [1], [4]. In real-world crises, effective emergency extraction requires simultaneous, coordinated mobilization across police precincts, medical emergency services, disaster management authorities, park rangers, and consular diplomatic offices. Current literature lacks standardized inter-agency data exchange protocols and common incident classification taxonomies. Establishing open, interoperable emergency dispatch middleware capable of orchestrating multi-agency rescue operations while overcoming jurisdictional and linguistic boundaries represents an urgent requirement for next-generation tourist safety architectures.
+VI. CONCLUSION
+In this paper, we presented an exhaustive survey and comparative analysis of ten foundational research studies published between 2011 and 2026 addressing smart tourist safety monitoring, tracking architectures, and emergency incident response. Through a structured seven-dimensional taxonomy, we evaluated existing solutions across satellite GPS tracking, localized wireless proximity sensing, virtual geofencing, emergency SOS dispatching, authority-facing supervisory dashboards, artificial intelligence/machine learning risk analytics, and decentralized blockchain digital identity management. Our comparative investigation reveals that while notable advancements have been achieved in individual sub-disciplines—particularly mobile GPS mapping, long-range LoRaWAN telemetry, neural crowd stampede forecasting, and cryptographic identity verification—the broader research landscape remains fragmented across isolated technological silos. Current systems exhibit critical operational vulnerabilities, including communication failure under cellular attenuation, rigid circular geofencing limitations, unencrypted location broadcasting, absolute dependence on conscious manual panic button activation, and institutional dispatch silos. By formulating five core research gaps spanning hybrid communication failover, passive biometric distress detection, dynamic polygonal geofencing, sovereign identity privacy, and inter-agency dispatch orchestration, this survey establishes essential empirical and architectural benchmarks to guide the engineering of resilient, next-generation tourist safety platforms.
+REFERENCES
+[1] A. Patel, V. Kumar, and S. Maurya, "Smart Tourist Safety Monitoring & Incident Response System," International Journal for Research in Applied Science & Engineering Technology (IJRASET), vol. 14, no. 5, pp. 1492–1499, May 2026, doi: 10.22214/ijraset.2026.81962.
+[2] R. S. Yarrabothu and B. Thota, "ABHAYA: An Android app for the safety of women," in Proc. 2015 IEEE International Conference on Electrical, Computer and Communication Technologies (ICECCT), Coimbatore, India, 2015, pp. 1–4, doi: 10.1109/ICECCT.2015.7226094.
+[3] R. Sood, "Intelligent mobile based tourist assistance system," in Proc. 2017 2nd International Conference for Convergence in Technology (I2CT), Mumbai, India, 2017, pp. 655–658, doi: 10.1109/I2CT.2017.8226211.
+[4] Y.-Q. Zhang, H. Zhang, and L.-J. Huang, "Study of a scenic spot tourist location system based on RFID technology," in Proc. 2011 International Conference on Machine Learning and Cybernetics (ICMLC), Guilin, China, 2011, pp. 1162–1165, doi: 10.1109/ICMLC.2011.6016892.
+[5] J. Yin, Y. Bi, X.-M. Zheng, and R.-C. Tsaur, "Safety forecasting and early warning of highly aggregated tourist crowds in China," IEEE Access, vol. 7, pp. 118408–118422, Aug. 2019, doi: 10.1109/ACCESS.2019.2936245.
+[6] S. T. Ahmed, A. A. Ahmed, A. Annamalai, and M. F. Chouikha, "A scalable and energy-efficient LoRaWAN-based geofencing system for remote monitoring of vulnerable communities," IEEE Access, vol. 12, pp. 49303–49317, Apr. 2024, doi: 10.1109/ACCESS.2024.3383778.
+[7] D. Assis, M. de Castro Neto, and M. Motta, "Community safety well-being and touristic spots: A model proposal to correlate safe places and touristic spots based in open data," in Proc. 2020 4th International Conference on Smart Grid and Smart Cities (ICSGSC), Lisbon, Portugal, 2020, pp. 136–144, doi: 10.1109/ICSGSC50906.2020.9248556.
+[8] A. Imtiaz, R. G. Rozario, P. Chakraborty, P. C. Talukder, and P. Roy, "Smart Identity Management System Using Blockchain Technology," in Proc. 2023 IEEE International Conference on Blockchain and Distributed Systems Security (ICBDS), Raipur, India, 2023, pp. 1–7.
+[9] M. I. Jaya, G. X. Tong, M. F. Ab Razak, A. Zabidi, and S. I. Hisham, "Geofence alerts application with GPS tracking for children monitoring (CTS)," in Proc. 2021 International Conference on Software Engineering & Computer Systems and 4th International Conference on Computational Science and Information Management (ICSECS-ICOCSIM), Pekan, Malaysia, 2021, pp. 261–265, doi: 10.1109/ICSECS52883.2021.00047.
+[10] A. K. Tripathy, P. K. Tripathy, N. K. Ray, and S. P. Mohanty, "iTour: The future of smart tourism: An IoT framework for the independent mobility of tourists in smart cities," IEEE Consumer Electronics Magazine, vol. 7, no. 3, pp. 32–37, May 2018, doi: 10.1109/MCE.2018.2797699.

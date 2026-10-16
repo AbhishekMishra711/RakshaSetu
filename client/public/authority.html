@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RakshaSetu Command & Checkpost Portal</title>
+  <link rel="stylesheet" href="/css/tactical.css" />
+  <!-- Leaflet GIS Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    /* Clean Light Theme Operations Console Layout */
+    .authority-shell-full {
+      display: flex;
+      min-height: 100vh;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+    }
+    .authority-sidebar {
+      width: 270px;
+      background-color: #FFFFFF;
+      border-right: 1px solid var(--border-card);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .authority-sidebar-brand {
+      padding: 22px 20px;
+      border-bottom: 1px solid var(--border-card);
+      background-color: #FAFAF7;
+    }
+    .authority-sidebar-brand h1 {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--color-primary);
+    }
+    .authority-sidebar-brand div {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 700;
+    }
+    .sidebar-role-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .role-admin { background-color: #FEF3F0; color: #E76F51; border: 1px solid #FCDCD4; }
+    .role-authority { background-color: #EFF6FB; color: #3368A0; border: 1px solid #D2E3F0; }
+    .role-checkpost { background-color: #F0FDF4; color: #16A34A; border: 1px solid #BBF7D0; }
+
+    .sidebar-menu {
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .sidebar-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: none;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .sidebar-nav-btn:hover {
+      background-color: #F8F6F0;
+      color: var(--text-main);
+    }
+    .sidebar-nav-btn.active {
+      background-color: #EFF6FB;
+      color: var(--color-primary);
+      border-color: #D2E3F0;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border-card);
+      background-color: #FAFAF7;
+    }
+    .authority-main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .authority-topbar {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--border-card);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .content-body-padded {
+      padding: 26px;
+      flex: 1;
+    }
+    #gisMapContainer {
+      width: 100%;
+      height: 600px;
+      border-radius: 14px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-sm);
+    }
+    .icon-svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+    .login-modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 480px;
+      padding: 28px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-lg);
+    }
+    .quick-role-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-card);
+      background-color: #F8F6F0;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .quick-role-btn:hover {
+      background-color: #EFF6FB;
+      border-color: #3368A0;
+    }
+    .login-role-tabs {
+      display: flex;
+      gap: 6px;
+      background-color: #F8F6F0;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border-card);
+      margin-bottom: 18px;
+    }
+    .login-role-tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .login-role-tab:hover {
+      color: var(--text-main);
+      background-color: rgba(255, 255, 255, 0.6);
+    }
+    .login-role-tab.active {
+      background-color: #FFFFFF;
+      color: var(--color-primary);
+      border-color: #D2E3F0;
+      box-shadow: var(--shadow-sm);
+    }
+    .role-tab-icon {
+      font-size: 18px;
+    }
+    .role-cred-box {
+      background-color: #EFF6FB;
+      border: 1px solid #D2E3F0;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .quick-role-item {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 10px;
+    }
+    .quick-role-item code {
+      background-color: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #0F172A;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <!-- UNIFIED ROLE-BASED AUTHENTICATION MODAL -->
+  <div id="loginModal" class="login-modal-overlay">
+    <div class="login-card" style="max-width: 560px;">
+      <div style="text-align: center; margin-bottom: 18px;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+          <svg style="width: 28px; height: 28px; fill: var(--color-primary);" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+          <span style="color: var(--color-primary); font-size: 22px; font-weight: 900; letter-spacing: 0.5px;">RAKSHASETU</span>
+        </div>
+        <div style="font-size: 14px; font-weight: 900; color: var(--text-main);">Multi-Agency Operations Console</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+          Select your access role below or use verified 1-click test credentials to enter.
+        </div>
+      </div>
+
+      <!-- 3 Role Tabs -->
+      <div class="login-role-tabs">
+        <button type="button" class="login-role-tab active" id="tabBtnAdmin" onclick="window.app.selectLoginRoleTab('ADMIN')">
+          <span class="role-tab-icon">🛡️</span>
+          <span class="role-tab-text">System Admin</span>
+        </button>
+        <button type="button" class="login-role-tab" id="tabBtnAuthority" onclick="window.app.selectLoginRoleTab('AUTHORITY')">
+          <span class="role-tab-icon">🏢</span>
+          <span class="role-tab-text">Regional Authority</span>
+        </button>
+        <button type="button" class="login-role-tab" id="tabBtnCheckpost" onclick="window.app.selectLoginRoleTab('CHECKPOST')">
+          <span class="role-tab-icon">🚧</span>
+          <span class="role-tab-text">Checkpost Station</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Role Credentials & Info Card -->
+      <div id="roleCredentialBox" class="role-cred-box">
+        <!-- Rendered dynamically via selectLoginRoleTab -->
+      </div>
+
+      <!-- Manual Sign-In Form -->
+      <form id="unifiedLoginForm" onsubmit="window.app.handleLoginSubmit(event)">
+        <div style="margin-bottom: 12px;">
+          <label class="input-label" id="loginUsernameLabel">Email or Station ID</label>
+          <input type="text" id="loginUsernameInput" class="input-box" placeholder="e.g. admin@rakshasetu.com" required />
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <label class="input-label">Password</label>
+          <input type="password" id="loginPasswordInput" class="input-box" placeholder="••••••••••••" required />
+        </div>
+
+        <button type="submit" class="btn-modern btn-modern-primary btn-modern-full" style="height: 44px; font-weight: 800; font-size: 13px;">
+          AUTHENTICATE & ENTER CONSOLE
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="authority-shell-full">
+    <!-- LEFT HIERARCHICAL SIDEBAR -->
+    <aside class="authority-sidebar">
+      <div class="authority-sidebar-brand">
+        <h1>RAKSHASETU</h1>
+        <div id="sidebarSubTitle">National Incident Command</div>
+        <div id="sidebarRoleBadge" class="sidebar-role-badge role-admin">ADMINISTRATOR</div>
+      </div>
+
+      <nav class="sidebar-menu" id="sidebarMenuNav">
+        <!-- Rendered dynamically according to Active Role (Admin / Authority / Checkpost) -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
+          Active User: <strong id="activeUserLabel" style="color: var(--text-main);">admin@rakshasetu.com</strong>
+        </div>
+        <button type="button" class="btn-modern btn-modern-secondary btn-modern-full" onclick="window.app.logout()" style="font-size: 11px; padding: 7px 10px; font-weight: 800;">
+          🚪 SWITCH ROLE / LOGOUT
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN OPERATIONS AREA -->
+    <main class="authority-main-content">
+      <!-- Top Operational Bar -->
+      <header class="authority-topbar">
+        <div>
+          <h2 id="viewHeaderTitle" style="font-size: 16px; font-weight: 900; color: var(--color-primary);">
+            Incident Command Operations Console
+          </h2>
+          <div id="viewHeaderSub" style="font-size: 11.5px; color: var(--text-muted);">
+            Real-Time Multi-Agency Safety Operations & Incident Response Grid
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div id="systemHealthBadge" class="pill-badge nominal">
+            GATEWAY: ONLINE
+          </div>
+          <div id="activeIncidentCount" class="pill-badge danger" style="font-weight: 800;">
+            0 ACTIVE
+          </div>
+          <button type="button" class="btn-modern btn-modern-secondary" onclick="window.app.logout()" style="font-size: 11.5px; padding: 7px 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+            <span>🚪 SWITCH ROLE / LOGOUT</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="content-body-padded">
+
+        <!-- ================================================================
+             ROLE 1 (ADMIN) VIEW: REGIONAL AUTHORITIES MANAGEMENT
+             ================================================================ -->
+        <div id="view-admin-authorities" class="authority-view" style="display: none;">
+          <div class="clean-card" style="margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+              <div>
+                <div class="card-heading">Regional Safety Authorities Across India</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Decentralized regional command centers managing mountain zones & pilgrim sectors</div>
+              </div>
+              <button class="btn-modern btn-modern-primary" onclick="window.app.toggleOnboardAuthorityModal(true)">
+                + ONBOARD NEW REGIONAL AUTHORITY
+              </button>
+            </div>
+
+            <div style="overflow-x: auto;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                <thead>
+                  <tr style="background-color: var(--color-ice-blue); text-align: left;">
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Authority Name</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">State & Sector</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Center GPS</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Pincode / Country</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Login Email</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Checkposts</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminAuthoritiesTableBody">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ROLE 2 (AUTHORITY) VIEW: INCIDENT TRIAGE & RESPONSE QUEUE
+             ================================================================ -->
+        <div id="view-triage" class="authority-view" style="display: none;">
+          <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+            <button class="triage-tab-btn active btn-modern" data-filter="NEW" style="background: var(--color-primary); color: #fff;">
+              PENDING SOS TRIAGE (<span id="countTriageNew">0</span>)
+            </button>
+            <button class="triage-tab-btn btn-modern" data-filter="IN_PROGRESS" style="background: #fff; color: var(--color-primary);">
+              UNITS EN ROUTE (<span id="countTriageProcess">0</span>)
+            </button>
+            <button class="triage-tab-btn btn-modern" data-filter="RESOLVED" style="background: #fff; color: var(--color-primary);">
+              RESOLVED LOG (<span id="countTriageResolved">0</span>)
+            </button>
+          </div>
+
+          <div id="incidentFeedContainer" style="display: flex; flex-direction: column; gap: 14px;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ROLE 2 (AUTHORITY) VIEW: TACTICAL GIS MAP WITH BREADCRUMBS
+             ================================================================ -->
+        <div id="view-map" class="authority-view" style="display: none;">
+          <div class="clean-card" style="padding: 12px; margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <div style="font-weight: 800; font-size: 13px; color: var(--color-primary);">
+                TACTICAL GIS OPERATIONS GRID // BREADCRUMBS TRAIL ACTIVE
+              </div>
+              <div style="display: flex; gap: 12px; font-size: 11px; font-weight: 700;">
+                <span style="color: #BD4444;">● Active SOS Incident</span>
+                <span style="color: #3368A0;">● Checkpost Station</span>
+                <span style="color: #16A34A;">● Tourist Path (Last 10 GPS Breadcrumbs)</span>
+                <span style="color: #E76F51;">▰ Restricted Hazard Zone</span>
+              </div>
+            </div>
+            <div id="gisMapContainer"></div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ROLE 2 (AUTHORITY) VIEW: CHECKPOSTS MANAGEMENT
+             ================================================================ -->
+        <div id="view-checkposts-mgmt" class="authority-view" style="display: none;">
+          <div class="clean-card" style="margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+              <div>
+                <div class="card-heading">Checkposts Under This Regional Authority</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Manage trailhead gates, QR scanners, and station login credentials</div>
+              </div>
+              <button class="btn-modern btn-modern-primary" onclick="window.app.toggleAddCheckpostModal(true)">
+                + ADD CHECKPOST STATION
+              </button>
+            </div>
+
+            <div style="overflow-x: auto;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                <thead>
+                  <tr style="background-color: var(--color-ice-blue); text-align: left;">
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Station Name</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Location (Lat, Lon)</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Login Identifier</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Station Phone</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Notes</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="authorityCheckpostsTableBody">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ROLE 2 (AUTHORITY) VIEW: HAZARDS MANAGEMENT
+             ================================================================ -->
+        <div id="view-hazards" class="authority-view" style="display: none;">
+          <div class="clean-card" style="margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+              <div>
+                <div class="card-heading">Restricted Hazard Geofence Corridors</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Active ray-casting polygons triggering immediate high-priority triage alerts</div>
+              </div>
+              <button class="btn-modern btn-modern-danger" onclick="window.app.toggleAddHazardModal(true)">
+                + CREATE HAZARD POLYGON
+              </button>
+            </div>
+
+            <div style="overflow-x: auto;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                <thead>
+                  <tr style="background-color: var(--color-ice-blue); text-align: left;">
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Polygon ID</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Hazard Name</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Classification</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Severity Level</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Boundary Vertices</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="hazardsTableBody">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ROLE 2 (AUTHORITY) VIEW: TOURIST REGISTRY
+             ================================================================ -->
+        <div id="view-tourists" class="authority-view" style="display: none;">
+          <div class="clean-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+              <div>
+                <div class="card-heading">Tourist Identity & Medical Clearance Registry</div>
+                <div style="font-size: 12px; color: var(--text-muted);">SHA-256 Verifiable IDs, pre-existing conditions, emergency contacts</div>
+              </div>
+              <span id="registeredTouristCount" class="pill-badge primary">0 REGISTERED</span>
+            </div>
+
+            <div style="overflow-x: auto;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                <thead>
+                  <tr style="background-color: var(--color-ice-blue); text-align: left;">
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Full Name</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Age / Sex</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Blood Group</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Emergency Contact</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Assigned Guide</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Medical Status</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="touristTableBody">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ROLE 3 (CHECKPOST) VIEW: REAL WORKING CAMERA SCANNER & HEADCOUNT
+             ================================================================ -->
+        <div id="view-checkpost-station" class="authority-view" style="display: none;">
+          <div style="display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;">
+            <!-- Live Headcount Cards -->
+            <div class="clean-card" style="flex: 1; min-width: 160px; text-align: center; border-left: 4px solid var(--color-primary);">
+              <div style="font-size: 10px; font-weight: 800; color: var(--text-muted);">CURRENTLY ON TRAIL</div>
+              <div id="cpHeadcountActive" style="font-size: 32px; font-weight: 900; color: var(--color-primary); margin-top: 4px;">0</div>
+              <div style="font-size: 10px; color: var(--color-primary-light);">Active in jurisdiction</div>
+            </div>
+            <div class="clean-card" style="flex: 1; min-width: 160px; text-align: center; border-left: 4px solid #16A34A;">
+              <div style="font-size: 10px; font-weight: 800; color: var(--text-muted);">TOTAL TRAIL ENTRIES</div>
+              <div id="cpHeadcountEntries" style="font-size: 32px; font-weight: 900; color: #16A34A; margin-top: 4px;">0</div>
+              <div style="font-size: 10px; color: #86EFAC;">Gate check-ins</div>
+            </div>
+            <div class="clean-card" style="flex: 1; min-width: 160px; text-align: center; border-left: 4px solid #E76F51;">
+              <div style="font-size: 10px; font-weight: 800; color: var(--text-muted);">TOTAL TRAIL EXITS</div>
+              <div id="cpHeadcountExits" style="font-size: 32px; font-weight: 900; color: #E76F51; margin-top: 4px;">0</div>
+              <div style="font-size: 10px; color: #FCA5A5;">Checked out safe</div>
+            </div>
+          </div>
+
+          <div class="clean-card" style="margin-bottom: 20px;">
+            <div class="card-heading" style="margin-bottom: 12px;">Checkpost Verifiable QR Scanner</div>
+
+            <!-- Working Camera Controls -->
+            <div style="background-color: #FFFFFF; border: 2px dashed var(--border-card); border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                  <button type="button" class="btn-modern btn-modern-primary" id="btnStartCamera" onclick="window.app.startCameraScanner()">
+                    OPEN CAMERA / WEBCAM
+                  </button>
+                  <button type="button" class="btn-modern btn-modern-danger" id="btnStopCamera" onclick="window.app.stopCameraScanner()" style="display: none;">
+                    STOP CAMERA
+                  </button>
+                  <button type="button" class="btn-modern btn-modern-secondary" onclick="window.app.scanSampleTestPass()">
+                    TEST SAMPLE TOURIST PASS
+                  </button>
+                </div>
+
+                <div style="display: flex; gap: 8px; align-items: center;">
+                  <label class="input-label" style="margin-bottom: 0;">SCAN DIRECTION:</label>
+                  <select id="scanActionSelect" class="input-box" style="width: auto; padding: 6px 12px; font-size: 12px;">
+                    <option value="ENTRY">ENTRY (Trail Check-in)</option>
+                    <option value="EXIT">EXIT (Trail Check-out)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Camera Viewfinder -->
+              <div id="interactiveQrReader" style="width: 100%; max-width: 440px; margin: 0 auto; min-height: 240px; background-color: #F8F6F0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); font-size: 12px; overflow: hidden; border: 1px solid var(--border-card);">
+                <div style="font-weight: 800; color: var(--color-primary); margin-bottom: 4px;">WEBCAM / OPTICAL SCANNER READY</div>
+                <div>Click "OPEN CAMERA / WEBCAM" or use "TEST SAMPLE TOURIST PASS"</div>
+              </div>
+            </div>
+
+            <!-- Manual / String Payload Input Fallback -->
+            <form id="checkpostScanForm" onsubmit="window.app.handleManualScanSubmit(event)" style="border-top: 1px solid var(--border-card); padding-top: 14px;">
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <div style="flex: 3; min-width: 240px;">
+                  <label class="input-label">Manual QR Pass Payload JSON or DID Code</label>
+                  <input type="text" id="scanQrPayloadInput" class="input-box" placeholder='{"did":"...","name":"Arjun Verma","bg":"O+","med":"VERIFIED"}' />
+                </div>
+                <div style="flex: 1; min-width: 160px; display: flex; flex-direction: column; justify-content: flex-end;">
+                  <button type="submit" class="btn-modern btn-modern-secondary btn-modern-full" style="height: 42px;">
+                    VERIFY PASS
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div id="scanResultDisplay" style="margin-top: 14px;"></div>
+          </div>
+
+          <!-- Passage Logs Table -->
+          <div class="clean-card">
+            <div class="card-heading" style="margin-bottom: 12px;">Station Passage Audit Trail</div>
+            <div style="overflow-x: auto;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                <thead>
+                  <tr style="background-color: var(--color-ice-blue); text-align: left;">
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Timestamp</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Tourist Name</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Direction</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Blood Group</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Medical Status</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Guide Contact</th>
+                    <th style="padding: 10px; color: var(--color-primary-dark);">Cryptographic Pass</th>
+                  </tr>
+                </thead>
+                <tbody id="checkpostPassageTableBody">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ROLE 1 (ADMIN) VIEW: IMMUTABLE AUDIT LEDGER
+             ================================================================ -->
+        <div id="view-audit" class="authority-view" style="display: none;">
+          <div class="clean-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+              <div>
+                <div class="card-heading">Cryptographic Incident Audit Ledger</div>
+                <div style="font-size: 12px; color: var(--text-muted);">SHA-256 block hash chain ensuring tamper-proof rescue records</div>
+              </div>
+              <div id="auditChainStatusBadge" class="pill-badge nominal">
+                INTEGRITY: 100% VALID
+              </div>
+            </div>
+            
+            <div id="auditLedgerFullView" style="display: flex; flex-direction: column; gap: 10px; max-height: 700px; overflow-y: auto;">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: ONBOARD NEW REGIONAL AUTHORITY (ADMIN ONLY) -->
+  <div id="modalOnboardAuthority" class="login-modal-overlay" style="display: none;">
+    <div class="login-card" style="max-width: 520px;">
+      <h3 style="color: var(--color-primary); font-size: 16px; font-weight: 900; margin-bottom: 14px;">
+        ONBOARD NEW REGIONAL SAFETY AUTHORITY
+      </h3>
+      <form onsubmit="window.app.handleCreateAuthority(event)">
+        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+          <div style="flex: 1;">
+            <label class="input-label">State / UT *</label>
+            <input type="text" id="newAuthState" class="input-box" placeholder="e.g. Himachal Pradesh" required />
+          </div>
+          <div style="flex: 1;">
+            <label class="input-label">Area / Sector Name *</label>
+            <input type="text" id="newAuthArea" class="input-box" placeholder="e.g. Spiti Valley" required />
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <label class="input-label">Command Center Authority Name</label>
+          <input type="text" id="newAuthName" class="input-box" placeholder="e.g. Spiti Valley High-Altitude Safety Command" />
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+          <div style="flex: 1;">
+            <label class="input-label">Latitude *</label>
+            <input type="number" step="any" id="newAuthLat" class="input-box" placeholder="32.2432" required />
+          </div>
+          <div style="flex: 1;">
+            <label class="input-label">Longitude *</label>
+            <input type="number" step="any" id="newAuthLon" class="input-box" placeholder="77.1892" required />
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 14px;">
+          <div style="flex: 1;">
+            <label class="input-label">Pincode</label>
+            <input type="text" id="newAuthPincode" class="input-box" placeholder="175131" />
+          </div>
+          <div style="flex: 1;">
+            <label class="input-label">Country</label>
+            <input type="text" id="newAuthCountry" class="input-box" value="India" />
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" class="btn-modern btn-modern-secondary" onclick="window.app.toggleOnboardAuthorityModal(false)">
+            CANCEL
+          </button>
+          <button type="submit" class="btn-modern btn-modern-primary">
+            CONFIRM & ONBOARD
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CHECKPOST (AUTHORITY ONLY) -->
+  <div id="modalAddCheckpost" class="login-modal-overlay" style="display: none;">
+    <div class="login-card" style="max-width: 480px;">
+      <h3 style="color: var(--color-primary); font-size: 16px; font-weight: 900; margin-bottom: 14px;">
+        ADD TRAILHEAD CHECKPOST STATION
+      </h3>
+      <form onsubmit="window.app.handleCreateCheckpost(event)">
+        <div style="margin-bottom: 10px;">
+          <label class="input-label">Checkpost Station Name *</label>
+          <input type="text" id="newCpName" class="input-box" placeholder="e.g. Rohtang North Glacier Outpost" required />
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+          <div style="flex: 1;">
+            <label class="input-label">Latitude *</label>
+            <input type="number" step="any" id="newCpLat" class="input-box" placeholder="32.3750" required />
+          </div>
+          <div style="flex: 1;">
+            <label class="input-label">Longitude *</label>
+            <input type="number" step="any" id="newCpLon" class="input-box" placeholder="77.2520" required />
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <label class="input-label">Station Contact Phone</label>
+          <input type="text" id="newCpPhone" class="input-box" placeholder="+91 98220 33445" />
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label class="input-label">Operational Notes</label>
+          <input type="text" id="newCpNotes" class="input-box" placeholder="High-altitude medical kit & satellite transceiver installed" />
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" class="btn-modern btn-modern-secondary" onclick="window.app.toggleAddCheckpostModal(false)">
+            CANCEL
+          </button>
+          <button type="submit" class="btn-modern btn-modern-primary">
+            CREATE CHECKPOST
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD HAZARD POLYGON (AUTHORITY ONLY) -->
+  <div id="modalAddHazard" class="login-modal-overlay" style="display: none;">
+    <div class="login-card" style="max-width: 500px;">
+      <h3 style="color: #BD4444; font-size: 16px; font-weight: 900; margin-bottom: 14px;">
+        CREATE RESTRICTED HAZARD GEOFENCE POLYGON
+      </h3>
+      <form onsubmit="window.app.handleCreateHazard(event)">
+        <div style="margin-bottom: 10px;">
+          <label class="input-label">Hazard Area Name *</label>
+          <input type="text" id="newHzName" class="input-box" placeholder="e.g. Solang Ridge Active Landslide Zone" required />
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+          <div style="flex: 1;">
+            <label class="input-label">Hazard Classification</label>
+            <select id="newHzType" class="input-box">
+              <option value="LANDSLIDE">LANDSLIDE</option>
+              <option value="CLIFF">STEEP CLIFF EDGE</option>
+              <option value="FLOOD">FLASH FLOOD BASIN</option>
+              <option value="AVALANCHE">AVALANCHE ZONE</option>
+            </select>
+          </div>
+          <div style="flex: 1;">
+            <label class="input-label">Severity Level</label>
+            <select id="newHzSeverity" class="input-box">
+              <option value="CRITICAL">CRITICAL</option>
+              <option value="HIGH">HIGH ALERT</option>
+              <option value="EXTREME">EXTREME DANGER</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label class="input-label">Polygon Boundary Coordinates [[lat, lon], ...] *</label>
+          <textarea id="newHzCoords" class="input-box" rows="3" placeholder="[[32.3150, 77.1550], [32.3210, 77.1620], [32.3180, 77.1680], [32.3120, 77.1600]]" required></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" class="btn-modern btn-modern-secondary" onclick="window.app.toggleAddHazardModal(false)">
+            CANCEL
+          </button>
+          <button type="submit" class="btn-modern btn-modern-danger">
+            SAVE RESTRICTED POLYGON
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="/js/authority-app.js?v=2.2"></script>
+</body>
+</html>

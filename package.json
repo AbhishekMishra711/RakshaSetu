@@ -1,0 +1,22 @@
+{
+  "name": "rakshasetu",
+  "version": "1.0.0",
+  "description": "Mission-Critical Tourist Safety & Incident Response Ecosystem",
+  "main": "server/src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/src/index.js",
+    "dev": "node server/src/index.js",
+    "test": "node tests/test-backend.js && node tests/test-integration.js && node tests/test-new-features.js && node tests/test-rbac-and-breadcrumbs.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.9.5",
+    "pg": "^8.23.1",
+    "socket.io": "^4.8.1"
+  }
+}

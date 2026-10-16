@@ -1,0 +1,10 @@
+{
+  "name": "RakshaSetu Tourist Safety",
+  "short_name": "RakshaSetu",
+  "start_url": "/tourist",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0D47A1",
+  "orientation": "portrait",
+  "description": "Resilient Smart Tourist Safety & Incident Response Terminal"
+}

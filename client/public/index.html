@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RakshaSetu // Operations & Mobile Gateway</title>
+  <link rel="stylesheet" href="/css/tactical.css" />
+  <style>
+    .portal-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    .portal-hero {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, #1565C0 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 32px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+    .mobile-test-card {
+      background-color: var(--color-warm-white);
+      border: 2px solid var(--color-primary-light);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      flex-wrap: wrap;
+    }
+    .portal-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 680px) {
+      .portal-choice-grid {
+        grid-template-columns: 1fr;
+      }
+      .mobile-test-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body style="background-color: var(--bg-app);">
+  <div class="portal-container">
+    
+    <!-- Hero Banner -->
+    <div class="portal-hero">
+      <div style="font-size: 12px; color: var(--color-primary-light); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;">
+        Intelligent Tourist Safety & Emergency Response
+      </div>
+      <h1 style="font-size: 32px; font-weight: 900; margin: 8px 0 12px 0; color: #FFFFFF;">
+        RAKSHASETU GATEWAY
+      </h1>
+      <p style="font-size: 14px; color: var(--color-ice-blue); max-width: 640px; margin: 0 auto; line-height: 1.6;">
+        Resilient on-device kinematic fall detection, offline ray-casting geofencing, and multi-agency tactical satellite command console.
+      </p>
+    </div>
+
+    <!-- Real Mobile Phone Testing Card -->
+    <div class="mobile-test-card">
+      <div id="mobileQrTarget" style="background: #FFFFFF; padding: 12px; border-radius: 14px; border: 1px solid var(--border-card); box-shadow: var(--shadow-sm); text-align: center;">
+        <img id="mobileQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://rakshasetu-live.loca.lt/tourist" alt="Scan with Phone" width="140" height="140" style="display: block;" />
+        <div style="font-size: 10px; font-weight: 700; color: var(--color-primary-dark); margin-top: 6px;">SCAN TO INSTALL ON PHONE</div>
+      </div>
+      <div style="flex: 1;">
+        <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
+          <span class="pill-badge primary">SECURE PHONE ACCESS</span>
+          <span class="pill-badge nominal">GPS SENSOR ENABLED</span>
+        </div>
+        <h2 style="font-size: 18px; color: var(--color-primary-dark); margin-bottom: 6px;">
+          Run as Standalone App on Nothing CMF Phone 1
+        </h2>
+        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;">
+          Point your phone camera at the QR code or tap the link below. Once opened, tap <strong>"Install RakshaSetu"</strong> (or Chrome Menu &rarr; <em>Add to Home Screen / Install app</em>). Android installs it as a native standalone app with full hardware GPS & haptics:
+        </p>
+        <div style="background-color: #FFFFFF; border: 1.5px solid var(--color-primary); padding: 10px 14px; border-radius: 10px; font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--color-primary-dark); word-break: break-all; margin-bottom: 8px;">
+          <a href="https://endless-personnel-llc-charged.trycloudflare.com/tourist" target="_blank" style="color: var(--color-primary-dark); text-decoration: none;" id="phoneUrlText">
+            https://endless-personnel-llc-charged.trycloudflare.com/tourist
+          </a>
+        </div>
+        <div style="font-size: 11px; color: var(--text-muted);">
+          Local Wi-Fi LAN Alternate: <span class="font-mono" id="localLanText">Loading...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dual Choice Grid (Tourist Phone App vs Police Console) -->
+    <div class="portal-choice-grid">
+      <!-- Choice 1: Tourist Mobile Client -->
+      <div class="clean-card" style="border: 2px solid var(--color-primary);">
+        <div class="card-title-row">
+          <div class="card-heading">Tourist Mobile App</div>
+          <span class="pill-badge primary">STANDALONE PWA</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">
+          Native smartphone layout with One-touch SOS, Realistic Satellite Radar Map, Verifiable Boarding Pass, and Instagram-style hierarchical settings.
+        </p>
+        <a href="/tourist" class="btn-modern btn-modern-primary btn-modern-full">
+          OPEN TOURIST APP (PC VIEW)
+        </a>
+      </div>
+
+      <!-- Choice 2: Authority Command Center -->
+      <div class="clean-card" style="border: 2px solid var(--color-primary-dark);">
+        <div class="card-title-row">
+          <div class="card-heading">Authority Command Console</div>
+          <span class="pill-badge critical">POLICE / SAR</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">
+          Desktop control room dashboard with High-Resolution Satellite GIS map, real-time incoming incident triage, unit dispatch coordinator, and checkpost scanner.
+        </p>
+        <a href="/authority" class="btn-modern btn-modern-primary btn-modern-full" style="background-color: var(--color-primary-dark);">
+          OPEN COMMAND CONSOLE
+        </a>
+      </div>
+    </div>
+
+    <!-- Database & Environment Status Strip -->
+    <div class="clean-card" style="padding: 14px 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px;">
+        <div>
+          <span style="color: var(--text-muted);">Database:</span> 
+          <strong style="color: var(--color-primary-dark);" id="portalDbStatus">Dual-Mode (MongoDB Ready + Persistent Store)</strong>
+        </div>
+        <div>
+          <span style="color: var(--text-muted);">Environment Config:</span> 
+          <strong style="color: var(--status-success);">.env Configured</strong>
+        </div>
+        <div>
+          <span style="color: var(--text-muted);">Pricing & API Cost:</span> 
+          <strong style="color: var(--status-success);">100% Free ($0 Cost)</strong>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Fetch system health to populate mobile testing IP and QR code
+    fetch('/api/health')
+      .then(res => res.json())
+      .then(data => {
+        const secureUrl = data.httpsTunnelUrl || 'https://endless-personnel-llc-charged.trycloudflare.com/tourist';
+        const localLan = data.mobileTestUrl || window.location.origin + '/tourist';
+        
+        document.getElementById('phoneUrlText').textContent = secureUrl;
+        document.getElementById('phoneUrlText').href = secureUrl;
+        document.getElementById('localLanText').textContent = localLan;
+        document.getElementById('mobileQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=' + encodeURIComponent(secureUrl);
+      })
+      .catch(() => {
+        const fallback = 'https://endless-personnel-llc-charged.trycloudflare.com/tourist';
+        document.getElementById('phoneUrlText').textContent = fallback;
+      });
+  </script>
+</body>
+</html>
