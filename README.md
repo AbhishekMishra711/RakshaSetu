@@ -3,7 +3,7 @@
 
 ---
 
-## ⚡ Quick Start Guide (Kaise Run Karein)
+## ⚡ Quick Start Guide
 
 Follow these simple steps to run the entire project on your local machine:
 
@@ -13,7 +13,7 @@ Follow these simple steps to run the entire project on your local machine:
 
 ---
 
-### 2. Installation (Dependencies Install Karein)
+### 2. Installation 
 
 Open your terminal in the project root folder:
 
